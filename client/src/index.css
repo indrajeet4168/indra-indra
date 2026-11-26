@@ -1,0 +1,100 @@
+/* Tailwind CSS v4 — entry point */
+@import "tailwindcss";
+
+/* ── Design-system tokens ────────────────────────────────────────
+   These become Tailwind utility classes:
+     bg-background, text-foreground, border-border, etc.
+   They are also available as CSS variables everywhere.
+   ─────────────────────────────────────────────────────────────── */
+@theme {
+  /* Surfaces */
+  --color-background:   #0b0f17;
+  --color-card:         #121826;
+  --color-card-hover:   #161f30;
+  --color-panel:        #0f1623;
+
+  /* Borders */
+  --color-border:       #1f2937;
+  --color-border-focus: #3b82f6;
+
+  /* Text */
+  --color-foreground:   #e5e7eb;
+  --color-muted:        #94a3b8;
+  --color-subtle:       #64748b;
+
+  /* Semantic accents */
+  --color-primary:   #3b82f6;
+  --color-success:   #22c55e;
+  --color-danger:    #ef4444;
+  --color-warning:   #f59e0b;
+
+  /* Typography */
+  --font-sans: 'Inter Variable', system-ui, -apple-system, BlinkMacSystemFont,
+               'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular,
+               'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+
+  /* Custom breakpoints */
+  --breakpoint-2col: 800px;
+  --breakpoint-3col: 1200px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+/* ── Global base ─────────────────────────────────────────────── */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+body {
+  background-color: #0b0f17;
+  color: #e5e7eb;
+  font-family: 'Inter Variable', system-ui, -apple-system, BlinkMacSystemFont,
+               'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* No gradients, no radial backgrounds — flat #0b0f17 only */
+}
+
+/* ── Thin custom scrollbars ─────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* ── Accent glow — only on the topbar "Connected" pill ─────── */
+.pill-glow {
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+}
+
+/* ── Monospace helper ────────────────────────────────────────── */
+.font-code {
+  font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular,
+               'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.03em;
+}
+
+/* ── Smooth focus ring ───────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* ── Explicit flat surface overrides (no blue tint / no glow) ── */
+/* These ensure panels stay flat even when Tailwind alpha utilities
+   produce unexpected rgba values in Tailwind v4. */
+.bg-background { background-color: #0b0f17 !important; }
+.bg-card       { background-color: #121826 !important; }
+.border-border { border-color: #1f2937 !important; }
+
